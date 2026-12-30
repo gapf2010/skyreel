@@ -1,0 +1,3 @@
+# Git on Windows would otherwise give scripts line endings that bash rejects.
+*.sh text eol=lf
+PKGBUILD text eol=lf

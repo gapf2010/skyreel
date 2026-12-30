@@ -12,8 +12,17 @@ endif()
 option(SKYREEL_TESTING "Allow overriding the Microsoft endpoints (tests only)" OFF)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Network OpenGL OpenGLWidgets)
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(MPV REQUIRED IMPORTED_TARGET mpv)
+if(WIN32)
+  # MSYS2's mpv.pc has paths like /ucrt64/include, which CMake for Windows can't use.
+  find_path(MPV_INCLUDE_DIR mpv/client.h REQUIRED)
+  find_library(MPV_LIBRARY NAMES mpv REQUIRED)
+  add_library(PkgConfig::MPV UNKNOWN IMPORTED)
+  set_target_properties(PkgConfig::MPV PROPERTIES
+    IMPORTED_LOCATION "${MPV_LIBRARY}" INTERFACE_INCLUDE_DIRECTORIES "${MPV_INCLUDE_DIR}")
+else()
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(MPV REQUIRED IMPORTED_TARGET mpv)
+endif()
 
 add_executable(skyreel WIN32
   src/main.cpp src/platform.cpp src/source.h src/history.cpp src/icons.cpp

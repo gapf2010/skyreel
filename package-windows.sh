@@ -13,7 +13,8 @@ plugins=$(cygpath -u "$(qmake6 -query QT_INSTALL_PLUGINS)")
 mkdir -p "$out"/{platforms,styles,tls}
 cp build/skyreel.exe README.md LICENSE "$out/"
 cp "$plugins/platforms/qwindows.dll" "$out/platforms/"
-cp "$plugins/tls/qschannelbackend.dll" "$out/tls/"      # Windows' own TLS, for direct sign-in
+# For direct sign-in. Prefer Windows' own TLS, which needs no other files.
+cp "$plugins/tls/qschannelbackend.dll" "$out/tls/" 2>/dev/null || cp "$plugins"/tls/*.dll "$out/tls/"
 cp "$plugins"/styles/*.dll "$out/styles/" 2>/dev/null || true
 
 # Everything the program and the plugins load from MSYS2, directly or indirectly.
