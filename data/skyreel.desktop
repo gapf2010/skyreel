@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Skyreel
+Comment=Stream videos from your OneDrive
+Exec=skyreel
+Icon=skyreel
+Categories=AudioVideo;Video;Player;Qt;
+Terminal=false

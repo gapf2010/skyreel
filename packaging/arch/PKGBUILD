@@ -1,0 +1,23 @@
+# Builds the project folder this file sits in. Run "makepkg -si" here.
+pkgname=skyreel
+pkgver=0.1.0    # keep in step with CMakeLists.txt
+pkgrel=1
+pkgdesc='Stream videos from your OneDrive'
+arch=('x86_64' 'aarch64')
+url='https://github.com/gapf2010/skyreel'
+license=('MIT')
+depends=('qt6-base' 'mpv' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja')
+optdepends=('rclone: connect with an rclone login'
+            'qt6-wayland: run natively on Wayland')
+options=('!debug')
+
+build() {
+  cmake -S "$startdir/../.." -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "$srcdir/build"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

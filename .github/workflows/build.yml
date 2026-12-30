@@ -1,0 +1,31 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          pacboy: gcc:p cmake:p ninja:p pkgconf:p qt6-base:p mpv:p
+      - run: cmake -B build -G Ninja && cmake --build build
+      - run: ./package-windows.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skyreel-windows
+          path: build/skyreel-windows/
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cmake ninja-build pkg-config qt6-base-dev libmpv-dev
+      - run: cmake -B build -G Ninja && cmake --build build
