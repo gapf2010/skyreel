@@ -188,7 +188,7 @@ void PlayerPage::play(const Item &item)
     ++m_session;
     m_item = item;
     m_active = true;
-    m_loaded = false;
+    m_loaded = m_failed = false;
     m_pos = m_dur = 0;
     m_recoveries = 0;
     m_recoveredAt = -1000;
@@ -298,6 +298,7 @@ void PlayerPage::onEnded(MpvWidget::End how, const QString &error)
     m_loaded = false;
     m_save.stop();
     if (how == MpvWidget::End::Failed) {
+        m_failed = true;
         platform::keepScreenAwake(false);
         return showMessage(tr("This video could not be played: %1").arg(error));
     }
@@ -306,6 +307,14 @@ void PlayerPage::onEnded(MpvWidget::End how, const QString &error)
     m_active = false;
     platform::keepScreenAwake(false);
     emit backRequested();
+}
+
+void PlayerPage::setHardwareDecoding(bool on)
+{
+    m_video->setHardwareDecoding(on);
+    if (!m_active) return;
+    if (m_failed) return play(Item(m_item));        // it may work now
+    showMessage(on ? tr("Hardware decoding on") : tr("Hardware decoding off"), 2500);
 }
 
 void PlayerPage::step(int by)
@@ -453,6 +462,7 @@ void PlayerPage::keyPressEvent(QKeyEvent *e)
     case Qt::Key_Up: m_volume->setValue(m_volume->value() + 5); break;
     case Qt::Key_Down: m_volume->setValue(m_volume->value() - 5); break;
     case Qt::Key_M: m_mute->click(); break;
+    case Qt::Key_H: emit hardwareDecodingToggleRequested(); break;
     case Qt::Key_A: trackMenu("audio", m_audio); break;
     case Qt::Key_S: trackMenu("sub", m_subs); break;
     case Qt::Key_N: m_next->click(); break;

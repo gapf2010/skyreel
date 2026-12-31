@@ -22,11 +22,13 @@ public:
     void play(const Item &item);
     void leave();                       // save the position and stop
     void setFullscreen(bool on);
+    void setHardwareDecoding(bool on);
     bool autoNext = true;
 
 signals:
     void backRequested();
     void fullscreenRequested();
+    void hardwareDecodingToggleRequested();
     void titleChanged(const QString &title);
 
 protected:
@@ -67,7 +69,7 @@ private:
     double m_pos = 0, m_dur = 0, m_target = -1, m_recoveredAt = -1000;
     int m_recoveries = 0;
     bool m_active = false, m_loaded = false, m_paused = false, m_muted = false, m_expires = false, m_fullscreen = false;
-    bool m_cursorHidden = false;
+    bool m_cursorHidden = false, m_failed = false;
     QPointF m_mouse;
     QElapsedTimer m_linkAge;
 };

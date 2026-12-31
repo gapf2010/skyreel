@@ -142,6 +142,7 @@ void MpvWidget::loadPending()
 void MpvWidget::stop() { m_pending = false; command({"stop"}); }
 void MpvWidget::setPaused(bool on) { int v = on; mpv_set_property_async(m_mpv, 0, "pause", MPV_FORMAT_FLAG, &v); }
 void MpvWidget::setMuted(bool on) { int v = on; mpv_set_property_async(m_mpv, 0, "mute", MPV_FORMAT_FLAG, &v); }
+void MpvWidget::setHardwareDecoding(bool on) { mpv_set_property_string(m_mpv, "hwdec", on ? "auto-safe" : "no"); }
 void MpvWidget::setVolume(int p) { double v = p; mpv_set_property_async(m_mpv, 0, "volume", MPV_FORMAT_DOUBLE, &v); }
 void MpvWidget::seekTo(double s) { command({"seek", QByteArray::number(s, 'f', 3).constData(), "absolute"}); }
 

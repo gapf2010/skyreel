@@ -21,6 +21,7 @@ public:
     void setPaused(bool on);
     void seekTo(double seconds);
     void setVolume(int percent);
+    void setHardwareDecoding(bool on);      // takes effect at once, even while playing
     void setMuted(bool on);
     void addSubtitle(const QUrl &url, const QString &title, bool select);
     QVector<Track> tracks(const char *type) const;      // "audio" or "sub"

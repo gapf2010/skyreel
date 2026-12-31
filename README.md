@@ -157,6 +157,7 @@ folder tree, so it can take a while on a big drive.
 | Left, Right | 10 seconds | S, A | Subtitles, audio track |
 | Page Down, Page Up | Back or forward 5 minutes | N, P | Next, previous video |
 | Up, Down, wheel | Volume | M | Mute |
+| H | Hardware decoding on or off | | |
 | Esc | Leave fullscreen, then the video | Ctrl+F, F5, Backspace | Search, refresh, up |
 
 ## Where things are kept
@@ -166,7 +167,10 @@ Windows. A direct sign-in is kept there too: readable only by you on Linux, encr
 
 ## Troubleshooting
 
-- `SKYREEL_MPV_OPTIONS="hwdec=no" skyreel` turns off hardware decoding. Any mpv option works, separated by spaces.
+- **Coloured pixels, a garbled picture or a video that won't play:** press H while it plays, or turn off *Hardware
+  decoding* in the Account menu. Some graphics drivers have trouble with some formats. Skyreel remembers the choice, as
+  `hardwareDecoding=false` in `skyreel.ini` (in the settings folder above; `%APPDATA%\skyreel` on Windows).
+- `SKYREEL_MPV_OPTIONS="deband=yes" skyreel` passes options to mpv, separated by spaces.
 - `SKYREEL_DEBUG=1 skyreel` prints mpv's log. It contains private links, so don't post it as it is.
 
 ## License

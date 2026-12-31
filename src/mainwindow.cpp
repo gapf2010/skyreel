@@ -117,6 +117,15 @@ MainWindow::MainWindow()
     autoNext->setCheckable(true);
     autoNext->setChecked(m_player->autoNext);
     connect(autoNext, &QAction::toggled, this, [this](bool on) { m_player->autoNext = on; QSettings().setValue("autoNext", on); });
+    QAction *hardware = menu->addAction(tr("Hardware decoding (turn off if videos look wrong)"));
+    hardware->setCheckable(true);
+    hardware->setChecked(QSettings().value("hardwareDecoding", true).toBool());
+    if (!hardware->isChecked()) m_player->setHardwareDecoding(false);
+    connect(hardware, &QAction::toggled, this, [this](bool on) {
+        QSettings().setValue("hardwareDecoding", on);
+        m_player->setHardwareDecoding(on);
+    });
+    connect(m_player, &PlayerPage::hardwareDecodingToggleRequested, hardware, &QAction::toggle);
     menu->addSeparator();
     menu->addAction(tr("Connect…"), this, &MainWindow::chooseAccount);
     menu->addAction(tr("Sign out"), this, &MainWindow::signOut);
